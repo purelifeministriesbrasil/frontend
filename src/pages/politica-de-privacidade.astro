@@ -29,14 +29,14 @@ import SectionHeading from "../components/ui/SectionHeading.astro";
       <div>
         <h2 class="font-ruda font-bold text-2xl text-[#044A82] mb-3">1. Compromisso de Sigilo</h2>
         <p class="text-sm sm:text-base text-[#575757]">
-          O Pure Life Ministries Brasil reconhece a extrema delicadeza e sensibilidade dos relatos espirituais, morais e comportamentais compartilhados pelos solicitantes. Nenhuma informação submetida no processo de triagem ou aconselhamento pastoral é comercializada, compartilhada com terceiros ou utilizada para fins de marketing/rastreamento.
+          O Pure Life Ministries Brasil reconhece a extrema delicadeza e sensibilidade dos relatos espirituais, morais e comportamentais compartilhados pelos solicitantes. Nenhuma informação submetida no processo de triagem ou aconselhamento pastoral é comercializada ou utilizada para fins de marketing/rastreamento. Para o serviço funcionar, provedores de infraestrutura contratados tratam os dados como operadores (veja a seção 4).
         </p>
       </div>
 
       <div>
         <h2 class="font-ruda font-bold text-2xl text-[#044A82] mb-3">2. Criptografia e Isolamento de Dados</h2>
         <p class="text-sm sm:text-base text-[#575757]">
-          Todos os dados de contato e relatos são protegidos por criptografia de campo AES-256-GCM com Dados Autenticados Adicionais (AAD) vinculados rigidamente ao identificador único do registro e à versão da chave de segurança. Nossos operadores só acessam informações mediante reautenticação e justificativa formal de atendimento.
+          Todos os dados de contato e relatos são protegidos por criptografia de campo AES-256-GCM com Dados Autenticados Adicionais (AAD) vinculados rigidamente ao identificador único do registro e à versão da chave de segurança. A leitura dos dados pela equipe pastoral é restrita a pessoas autorizadas e identificadas, exige justificativa registrada e fica gravada em trilha de auditoria.
         </p>
       </div>
 
@@ -48,7 +48,21 @@ import SectionHeading from "../components/ui/SectionHeading.astro";
       </div>
 
       <div>
-        <h2 class="font-ruda font-bold text-2xl text-[#044A82] mb-3">4. Direitos do Titular</h2>
+        <h2 class="font-ruda font-bold text-2xl text-[#044A82] mb-3">4. Operadores e Serviços de Terceiros</h2>
+        <p class="text-sm sm:text-base text-[#575757]">
+          O site e a API utilizam a Cloudflare (hospedagem do site, execução da API e verificação anti-robô Turnstile), a Neon (banco de dados PostgreSQL) e a Resend (envio de e-mails de confirmação e de avisos à equipe). Esses provedores atuam como operadores e tratam os dados apenas para viabilizar o serviço. O Turnstile recebe o endereço IP e sinais técnicos do navegador para distinguir pessoas de robôs nos formulários. Algumas páginas exibem miniaturas de vídeos carregadas diretamente do servidor do YouTube (img.youtube.com), o que expõe o seu endereço IP a esse serviço quando a página é aberta. As fontes do site são servidas pelo próprio domínio.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-ruda font-bold text-2xl text-[#044A82] mb-3">5. Cookies e Armazenamento no Navegador</h2>
+        <p class="text-sm sm:text-base text-[#575757]">
+          O site não grava cookies nem usa armazenamento local (localStorage ou sessionStorage) próprios, e não inclui ferramentas de análise ou de publicidade. O widget Turnstile, fornecido pela Cloudflare, é executado em um quadro próprio e pode usar sinais técnicos estritamente necessários à verificação; o site não controla nem lê esses dados. A hospedagem na Cloudflare processa o endereço IP e dados técnicos de cada acesso para entregar o site e proteger contra abusos.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-ruda font-bold text-2xl text-[#044A82] mb-3">6. Direitos do Titular</h2>
         <p class="text-sm sm:text-base text-[#575757]">
           Você possui o direito de confirmar a existência de tratamento, solicitar o acesso, retificação ou eliminação dos seus dados a qualquer momento pelo e-mail institucional: <strong>purelifeministriesbrasil1986@gmail.com</strong>.
         </p>
