@@ -78,6 +78,9 @@ PUBLIC_SITE_ORIGIN=https://purelifeministriesbrasil.org PUBLIC_API_URL=https://a
 | `pnpm verify:dist-secrets` | `scripts/verify-dist-secrets.mjs`: falha se `dist/` contiver algo com cara de credencial |
 | `pnpm verify:actions-pinned` | `scripts/verify-actions-pinned.mjs`: toda Action de `.github/workflows/*.yml` deve usar SHA de 40 caracteres com comentário `# vX.Y.Z` |
 | `pnpm verify:pnpm` | `scripts/verify-package-manager.mjs`: confere a versão do pnpm |
+| `pnpm test:unit` / `pnpm test:coverage` | Vitest + Testing Library (jsdom) em `tests/unit/`: formulários (newsletter, triagem, contato), Pix manual, `?assunto=`, modelo de `_headers` e verificador de Actions. `test:coverage` mede só os fluxos críticos |
+| `pnpm test:e2e` | Playwright (Chromium) em `tests/e2e/` sobre o `dist/` servido por `astro preview`; **gere o build antes** (`pnpm build` com as variáveis de teste do job `verify`). API e Turnstile são simulados; nada é enviado de verdade. Primeira vez: `pnpm exec playwright install chromium` |
+| `pnpm test` | `test:unit` e depois `test:e2e` |
 
 `scripts/verify-schema-sync.mjs` não tem script no `package.json`; é chamado pelo workflow `schema-sync.yml`.
 
@@ -117,7 +120,7 @@ Os valores de CI e produção estão em `.github/workflows/ci.yml`. O secret `CL
 
 | Arquivo | Gatilho | Check | Garante |
 |---|---|---|---|
-| `ci.yml` | push e PR para `main` | `Typecheck, Static Build, CSP and Topology` | Versão do pnpm, `pnpm install --frozen-lockfile`, `pnpm ci:verify` |
+| `ci.yml` | push e PR para `main` | `Typecheck, Static Build, CSP and Topology` | Versão do pnpm, `pnpm install --frozen-lockfile`, `pnpm ci:verify`, Wrangler, `pnpm test:coverage` e `pnpm test:e2e` (traces anexados em falha) |
 | `ci.yml` | push para `main` (após `verify`) | `Deploy to Cloudflare Pages (production)` | Chave Turnstile presente e não de teste; `pnpm ci:verify` com valores de produção; publicação no `purelife-site` |
 | `schema-sync.yml` | push e PR para `main`, segunda 12:00 UTC, manual | `src/schemas idêntico ao do backend` | `src/schemas/` igual ao `main` do backend. **Bloqueante** em PR que altera `src/schemas/`, na `main` e no agendamento; em PR que não toca os schemas só avisa. Mudança de schema: mesclar primeiro o backend |
 | `codeql.yml` | PR, push em `main` e semanal (segunda) | `Análise de segurança (CodeQL)` | Análise estática de segurança (`security-and-quality`) |

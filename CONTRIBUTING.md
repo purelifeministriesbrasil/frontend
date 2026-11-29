@@ -29,6 +29,7 @@ Este repositório cuida da experiência visual, da acessibilidade e do desempenh
 
 ```bash
 pnpm ci:verify   # typecheck + build + topologia + ausência de estilos inline
+pnpm test         # unidade/componentes + E2E (precisa do build acima; 1ª vez: pnpm exec playwright install chromium)
 ```
 
 O CI executa o mesmo comando em todo pull request.
