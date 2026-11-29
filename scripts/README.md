@@ -11,7 +11,7 @@ Scripts Node sem dependências externas, executados pelos comandos do `package.j
 
 `verify-actions-pinned.mjs` (`pnpm verify:actions-pinned`) falha se alguma Action de `.github/workflows/*.yml` não estiver fixada por SHA de 40 caracteres com comentário de versão (`# vX.Y.Z`). O Dependabot (`github-actions`) atualiza SHA e comentário juntos.
 
-Os verificadores rodam juntos em `pnpm ci:verify`, no CI e no build do Cloudflare Pages. Para builds locais, defina as quatro variáveis
+Os verificadores rodam juntos em `pnpm ci:verify`, no CI (e no job `deploy`); o Cloudflare Pages não faz o build da produção (ver README §7). Para builds locais, defina as quatro variáveis
 `PUBLIC_*` explicitamente (valores de teste do job `verify` em `.github/workflows/ci.yml`) para não herdar o `.env` de produção.
 
 Ao criar uma página nova, acrescente-a à lista de `verify-topology.mjs`.
