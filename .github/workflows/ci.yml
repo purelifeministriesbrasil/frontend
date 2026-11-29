@@ -41,6 +41,18 @@ jobs:
       - name: Typecheck, build (with CSP generation) and verify
         run: pnpm ci:verify
 
+      # `pages deploy` não tem --dry-run: confere que o binário vem do lockfile, na versão declarada, e que o
+      # subcomando aceita as flags usadas no job de deploy.
+      - name: Wrangler (Pages) compatível com o deploy
+        run: |
+          expected="$(node -p "require('./package.json').devDependencies.wrangler")"
+          actual="$(pnpm exec wrangler --version | tail -n 1 | tr -d '[:space:]')"
+          test "$actual" = "$expected" || { echo "wrangler $actual != $expected (package.json)"; exit 1; }
+          help="$(pnpm exec wrangler pages deploy --help)"
+          for flag in --project-name --branch --commit-hash --commit-dirty; do
+            printf '%s' "$help" | grep -q -- "$flag" || { echo "wrangler pages deploy sem a flag $flag"; exit 1; }
+          done
+
   deploy:
     name: Deploy to Cloudflare Pages (production)
     needs: verify
@@ -86,12 +98,12 @@ jobs:
       - name: Build and verify with production values
         run: pnpm ci:verify
 
-      # wrangler via npx: o wrangler-action instalaria o pacote no projeto e o pnpm bloqueia o postinstall do workerd.
+      # Wrangler fixado em package.json/pnpm-lock.yaml e executado localmente (sem download durante o job).
       - name: Publish to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: e1728ab8a6578c45419c0c6e06901ad9
         run: >-
-          npx --yes wrangler@3.114.0 pages deploy dist
+          pnpm exec wrangler pages deploy dist
           --project-name=purelife-site --branch=main
           --commit-hash=${{ github.sha }} --commit-dirty=true
