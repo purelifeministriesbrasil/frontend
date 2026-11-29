@@ -76,7 +76,7 @@ PUBLIC_SITE_ORIGIN=https://purelifeministriesbrasil.org PUBLIC_API_URL=https://a
 | `pnpm verify:topology` | `scripts/verify-topology.mjs`: páginas exigidas existem como HTML estático; CSP sem `'unsafe-inline'`/`'unsafe-eval'` |
 | `pnpm verify:no-inline-style` | `scripts/verify-no-inline-style.mjs`: proíbe atributos `style=` no HTML gerado |
 | `pnpm verify:dist-secrets` | `scripts/verify-dist-secrets.mjs`: falha se `dist/` contiver algo com cara de credencial |
-| `pnpm ci:verify` | `typecheck` → `build` → `verify:topology` → `verify:no-inline-style` → `verify:dist-secrets` |
+| `pnpm verify:actions-pinned` | `scripts/verify-actions-pinned.mjs`: toda Action de `.github/workflows/*.yml` deve usar SHA de 40 caracteres com comentário `# vX.Y.Z` |
 | `pnpm verify:pnpm` | `scripts/verify-package-manager.mjs`: confere a versão do pnpm |
 
 `scripts/verify-schema-sync.mjs` não tem script no `package.json`; é chamado pelo workflow `schema-sync.yml`.
@@ -119,7 +119,7 @@ Os valores de CI e produção estão em `.github/workflows/ci.yml`. O secret `CL
 |---|---|---|---|
 | `ci.yml` | push e PR para `main` | `Typecheck, Static Build, CSP and Topology` | Versão do pnpm, `pnpm install --frozen-lockfile`, `pnpm ci:verify` |
 | `ci.yml` | push para `main` (após `verify`) | `Deploy to Cloudflare Pages (production)` | Chave Turnstile presente e não de teste; `pnpm ci:verify` com valores de produção; publicação no `purelife-site` |
-| `schema-sync.yml` | push e PR para `main`, segunda 12:00 UTC, manual | `src/schemas idêntico ao do backend` | `src/schemas/` igual ao `main` do backend (em PR apenas avisa) |
+| `schema-sync.yml` | push e PR para `main`, segunda 12:00 UTC, manual | `src/schemas idêntico ao do backend` | `src/schemas/` igual ao `main` do backend. **Bloqueante** em PR que altera `src/schemas/`, na `main` e no agendamento; em PR que não toca os schemas só avisa. Mudança de schema: mesclar primeiro o backend |
 | `codeql.yml` | PR, push em `main` e semanal (segunda) | `Análise de segurança (CodeQL)` | Análise estática de segurança (`security-and-quality`) |
 
 CSP: `scripts/generate-csp.mjs` calcula SHA-256 de cada `<script>` e de cada bloco `<style>` inline; `script-src` e `style-src` ficam sem `'unsafe-inline'`. Dependências são atualizadas pelo Dependabot (`.github/dependabot.yml`).
