@@ -104,7 +104,7 @@ const directives = [
 const csp = directives.join("; ");
 
 const template = readFileSync(headersTemplatePath, "utf-8");
-const CSP_LINE = /^(\s*Content-Security-Policy:\s*)__CSP__\s*$/gm;
+const CSP_LINE = /^(\s*Content-Security-Policy:\s*)__CSP__[ \t]*$/gm;
 const occurrences = template.match(CSP_LINE)?.length ?? 0;
 if (occurrences !== 1) {
   console.error(`[generate-csp] Esperada exatamente 1 linha "Content-Security-Policy: __CSP__" em public/_headers (encontradas: ${occurrences}).`);
