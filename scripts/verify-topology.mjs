@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { parseHeaders, resolveHeaders } from "./headers-model.mjs";
 
 // Verify that all public routes are generated as 100% static HTML files (§2.4, §21.3)
 const distDir = path.resolve(process.cwd(), "dist");
@@ -66,4 +67,48 @@ if (/'unsafe-(inline|eval)'/.test(headers)) {
   process.exit(1);
 }
 
+// Cada header de segurança precisa de exatamente um valor efetivo por rota: o Pages une com vírgula os valores
+// repetidos em regras que casam com o mesmo caminho (ex.: Referrer-Policy global + /triagem/*). Veja headers-model.mjs.
+const SECURITY_HEADERS = [
+  "strict-transport-security",
+  "x-content-type-options",
+  "x-frame-options",
+  "referrer-policy",
+  "permissions-policy",
+  "cross-origin-opener-policy",
+  "content-security-policy",
+];
+const GLOBAL_REFERRER_POLICY = "strict-origin-when-cross-origin";
+const NO_REFERRER_ROUTES = ["/triagem/", "/triagem/recebido/", "/newsletter/confirmar/", "/newsletter/cancelar/"];
+const PROBE_ROUTES = [
+  "/", "/contato/", "/doar/", "/politica-de-privacidade/", "/404.html",
+  "/_astro/app.js", "/fonts/ruda-latin-var.woff2", "/images/logo.webp", "/email/logo.png",
+  ...NO_REFERRER_ROUTES,
+];
+const headerErrors = [];
+let headerRules;
+try {
+  headerRules = parseHeaders(headers);
+} catch (error) {
+  console.error(`[verify-topology] FAILED: dist/_headers inválido: ${error.message}`);
+  process.exit(1);
+}
+for (const route of PROBE_ROUTES) {
+  const { headers: effective, combined } = resolveHeaders(headerRules, route);
+  for (const name of SECURITY_HEADERS) {
+    if (!effective.get(name)) headerErrors.push(`${route}: ${name} ausente`);
+    if (combined.has(name)) headerErrors.push(`${route}: ${name} definido por mais de uma regra (${effective.get(name)})`);
+  }
+  const expected = NO_REFERRER_ROUTES.includes(route) ? "no-referrer" : GLOBAL_REFERRER_POLICY;
+  if (effective.get("referrer-policy") !== expected) {
+    headerErrors.push(`${route}: referrer-policy efetivo "${effective.get("referrer-policy")}" (esperado "${expected}")`);
+  }
+  if (effective.has("access-control-allow-origin")) {
+    headerErrors.push(`${route}: access-control-allow-origin presente (${effective.get("access-control-allow-origin")}); o site é estático e não serve recursos cross-origin`);
+  }
+}if (headerErrors.length > 0) {
+  console.error("[verify-topology] FAILED: headers efetivos inconsistentes em dist/_headers:");
+  headerErrors.forEach((e) => console.error(`  - ${e}`));
+  process.exit(1);
+}
 console.log(`[verify-topology] SUCCESS: All ${requiredStaticPages.length} required pages were generated as 100% static HTML!`);
