@@ -1,15 +1,16 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-preact";
 import { contactSubmissionSchema, type ContactSubmission } from "@/schemas";
 import { compact, fieldErrors, newIdempotencyKey, postJson } from "@/lib/api";
 import { siteConfig } from "@/lib/site-config";
+import { CONTACT_SUBJECTS, DEFAULT_CONTACT_SUBJECT, resolveContactSubject } from "@/lib/contact-subjects";
 import Checkbox from "../ui/Checkbox";
 import Turnstile, { type TurnstileHandle } from "./Turnstile";
 
 /** Estado de edição: o checkbox pode estar desmarcado; o schema só aceita `true` no envio. */
 type ContactFormState = Omit<Partial<ContactSubmission>, "consent"> & { consent?: boolean };
 
-const INITIAL: ContactFormState = { subject: "Geral", policyVersion: siteConfig.privacyPolicyVersion };
+const INITIAL: ContactFormState = { subject: DEFAULT_CONTACT_SUBJECT, policyVersion: siteConfig.privacyPolicyVersion };
 
 export default function ContactForm() {
   const [formData, setFormData] = useState<ContactFormState>(INITIAL);
@@ -20,6 +21,12 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  // `?assunto=` pré-seleciona o assunto (lista fechada; valor ausente ou desconhecido mantém o padrão).
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("assunto");
+    if (param !== null) setFormData((prev) => ({ ...prev, subject: resolveContactSubject(param) }));
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.currentTarget;
@@ -194,13 +201,11 @@ export default function ContactForm() {
           className="form-input"
           aria-describedby={errors.subject ? "contact-error-subject" : undefined}
         >
-          <option value="Geral">Informações Gerais</option>
-          <option value="Programa Residencial">Dúvidas sobre o Programa Residencial</option>
-          <option value="Online Vida Pura">Dúvidas sobre o Online Vida Pura</option>
-          <option value="Conferência">Conferência Anual 2027</option>
-          <option value="Editora">Editora e Livros</option>
-          <option value="Visita ao Campus">Agendamento de Visita ao Campus</option>
-          <option value="Viagem EUA">Viagem PLM aos EUA</option>
+          {CONTACT_SUBJECTS.map((subject) => (
+            <option key={subject.value} value={subject.value}>
+              {subject.label}
+            </option>
+          ))}
         </select>
         {errors.subject && (
           <div id="contact-error-subject" role="alert" className="field-error">
