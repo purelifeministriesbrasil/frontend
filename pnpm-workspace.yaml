@@ -1,6 +1,9 @@
 allowBuilds:
   esbuild: true
   sharp: true
+  # workerd só é usado pelo `wrangler dev`/`pages dev` (runtime local). O deploy do Pages (`wrangler pages deploy`)
+  # não o executa; negar o postinstall evita baixar/executar um binário nativo que o CI não precisa.
+  workerd: false
 
 # @astrojs/check → astro2tsx usa, no Windows, o binário WebAssembly, que puxa @emnapi/runtime
 # 2.0.0-beta e quebra o `astro check` ("this.bridge.setLastError is not a function").
