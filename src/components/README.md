@@ -10,7 +10,7 @@ JavaScript); arquivos `.tsx` são **ilhas Preact**, hidratadas só onde a págin
 | `about/` | `HistoryTimeline` (linha do tempo navegável por botões e setas do teclado) | `/sobre/` |
 | `course/` | `CourseHighlight` | `/` e `/curso/` |
 | `programs/` | `ProgramCard`, `ProgramProcess` | `/`, `/programas/` |
-| `forms/` | `TriageForm` (ilha), `ContactForm` (ilha), `Turnstile` (ilha), `NewsletterForm` + `newsletter-enhance.ts` (funciona sem JavaScript) | `/triagem/`, `/contato/`, rodapé e Home |
+| `forms/` | `TriageForm` (ilha), `ContactForm` (ilha), `Turnstile` (ilha), `NewsletterForm` + `NewsletterSignup` (ilha; exige JavaScript e Turnstile) | `/triagem/`, `/contato/`, rodapé e Home |
 | `donations/` | `ManualPixDonation` (chave PIX do CNPJ, padrão) e `DonationForm` (PIX dinâmico, se `PUBLIC_ENABLE_PIX_GATEWAY=true`) | `/doar/` |
 | `ui/` | `Button`, `Container`, `SectionHeading`, `SkipLink`, `Checkbox` | Reutilizáveis em qualquer área |
 
