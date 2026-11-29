@@ -126,14 +126,19 @@ export default function TriageForm() {
     const { name, value, type } = e.currentTarget;
     const val = type === "checkbox" ? (e.currentTarget as HTMLInputElement).checked : value;
     setFormData((prev) => ({ ...prev, [name]: val }));
-    if (errors[name]) {
+    // Trocar o canal pode resolver (ou criar) a exigência de telefone: o erro antigo deixa de valer.
+    const stale = name === "contactChannel" ? [name, "phone"] : [name];
+    if (stale.some((key) => errors[key])) {
       setErrors((prev) => {
         const next = { ...prev };
-        delete next[name];
+        for (const key of stale) delete next[key];
         return next;
       });
     }
   };
+
+  // WhatsApp e ligação só funcionam com um número; no canal e-mail o telefone é opcional (e-mail é sempre obrigatório).
+  const phoneRequired = formData.contactChannel !== "email";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -299,20 +304,27 @@ export default function TriageForm() {
 
           <div>
             <label htmlFor="triage-phone" className="form-label">
-              Telefone / WhatsApp
+              {phoneRequired ? "Telefone / WhatsApp *" : "Telefone / WhatsApp (opcional)"}
             </label>
             <input
               id="triage-phone"
               name="phone"
               type="tel"
+              inputMode="tel"
               autoComplete="tel"
               value={formData.phone || ""}
               onChange={handleChange}
               placeholder="61900000000"
               className="form-input"
+              aria-required={phoneRequired}
               aria-invalid={!!errors.phone}
-              aria-describedby={errors.phone ? "triage-error-phone" : undefined}
+              aria-describedby={errors.phone ? "triage-hint-phone triage-error-phone" : "triage-hint-phone"}
             />
+            <p id="triage-hint-phone" className="font-montserrat text-xs text-[#575757] mt-1">
+              {phoneRequired
+                ? "Necessário para que possamos falar com você pelo canal escolhido. Prefere não informar? Escolha E-mail."
+                : "Opcional. Informe apenas se quiser que também possamos ligar ou enviar WhatsApp."}
+            </p>
             {errors.phone && (
               <div id="triage-error-phone" role="alert" className="field-error">
                 {errors.phone}
