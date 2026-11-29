@@ -9,6 +9,10 @@ updates:
       day: monday
       timezone: America/Sao_Paulo
     labels: [dependencies, ci]
+    # Actions ficam fixadas por SHA (verify-actions-pinned.mjs); o Dependabot atualiza SHA e comentário juntos.
+    # Espera 7 dias após cada release antes de propor, para reduzir o risco de versão comprometida.
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
