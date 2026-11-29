@@ -1,7 +1,10 @@
 name: Schema sync
 
-# Verifica que src/schemas é idêntico no frontend e no backend.
-# Em pull_request só avisa (a mudança precisa ser feita nos dois repositórios); na main e no agendamento semanal falha.
+# Verifica que src/schemas é idêntico no frontend e no backend (main).
+# Bloqueante: em pull_request que altera src/schemas, na main e no agendamento semanal a divergência falha.
+# Em PR que não toca src/schemas só avisa (a divergência veio do backend, não do PR: sem falso positivo).
+# O job sempre roda, para poder ser check obrigatório da branch main sem ficar pendente.
+# Ordem de merge de uma mudança de schema: primeiro o backend (main), depois este repositório.
 on:
   push:
     branches: [main]
@@ -20,19 +23,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout deste repositório
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Em PR o checkout é o commit de merge: HEAD^1 é a base, o que permite listar o que o PR altera.
+          fetch-depth: 2
 
       - name: Checkout do repositório backend (main)
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: purelifeministriesbrasil/backend
           ref: main
           path: .other-repo
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
 
+      - name: Este PR altera src/schemas?
+        id: scope
+        if: github.event_name == 'pull_request'
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- src/schemas; then
+            echo "touched=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "touched=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Comparar src/schemas
-        run: node scripts/verify-schema-sync.mjs .other-repo ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}
+        env:
+          # Só avisa em PR que não toca src/schemas; nos demais casos a divergência falha o job.
+          WARN_ONLY: ${{ github.event_name == 'pull_request' && steps.scope.outputs.touched != 'true' && '--warn-only' || '' }}
+        run: node scripts/verify-schema-sync.mjs .other-repo $WARN_ONLY
