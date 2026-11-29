@@ -42,4 +42,4 @@ O CI executa o mesmo comando em todo pull request.
 - Mensagens no padrão *Conventional Commits*:
   - `feat(curso): adiciona a seção de corpo docente`
   - `fix(styles): remove estilo inline do card de depoimento`
-- Abra o pull request preenchendo o modelo; após o merge no `main`, o site é publicado automaticamente.
+- Abra o pull request preenchendo o modelo; após o merge no `main`, o site é publicado automaticamente pelo GitHub Actions (único mecanismo de produção; README §7).

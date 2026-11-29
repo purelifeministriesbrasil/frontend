@@ -137,6 +137,34 @@ CSP: `scripts/generate-csp.mjs` calcula SHA-256 de cada `<script>` e de cada blo
 | Falha | Se `verify` ou as checagens do `deploy` falharem, nada é publicado |
 | Reverter | Cloudflare → Workers & Pages → `purelife-site` → Deployments → no deploy anterior, "Rollback to this deployment" |
 
+### 7.1 Mecanismo oficial único de produção
+
+**GitHub Actions** (`ci.yml`, job `deploy`, upload direto com `wrangler pages deploy`) é o único caminho oficial. Motivos: roda as verificações (`ci:verify`, testes), serializa publicações (`concurrency: pages-production`), limita o ambiente `production` à `main`, usa Wrangler fixo e recusa chave Turnstile ausente ou de teste. A **integração Git do Cloudflare Pages deve ficar sem builds automáticos**: ela publicou o mesmo commit minutos antes/depois do Actions (auditoria P4-OPS-005), sem `ci:verify`, e quem terminava por último ficava com os aliases.
+
+Um projeto Pages com integração Git **não pode ser convertido** em upload direto (documentação do Pages); a saída é pausar os builds automáticos e continuar publicando com o Wrangler.
+
+### 7.2 Previews e aliases
+
+- O workflow só publica a `main` (`--branch=main`); PRs **não** geram deployment pelo Actions. Previews públicos (`<hash>.purelife-site.pages.dev`) só existem enquanto a integração Git estiver construindo branches/PRs.
+- Política: **sem previews públicos**. Preview branch = *None* e, para o que já existe, política de acesso (Cloudflare Access) no projeto e remoção dos previews antigos.
+- Aliases: `purelife-site.pages.dev` e o domínio oficial apontam para o deployment de produção mais recente do projeto; com um único mecanismo, não há corrida entre dois deploys do mesmo commit.
+
+### 7.3 Ações manuais no painel Cloudflare (não versionáveis)
+
+Workers & Pages → `purelife-site`:
+
+1. **Settings → Build → Branch control**: desligar *Enable automatic production branch deployments*.
+2. Mesmo lugar: *Preview branch* = **None (Disable automatic branch deployments)**.
+3. **Settings → General → Enable access policy** (Cloudflare Access): restringir `*.purelife-site.pages.dev` de preview a quem precisa.
+4. **Deployments**: apagar previews antigos de branches que não precisam existir.
+5. Confirmar o token `CLOUDFLARE_API_TOKEN` com o menor escopo necessário (Pages: Edit na conta).
+
+### 7.4 Verificação (sem publicar mudança não aprovada)
+
+- Os PRs mostram o check **"Cloudflare Pages"** enquanto a integração Git estiver construindo (verificado em 29/11/2026 nos PRs #53–#61). Depois dos passos 1–2, ele **deve deixar de aparecer** em PRs novos: é o sinal de que a integração Git está pausada.
+- No merge seguinte na `main` (qualquer mudança já aprovada), conferir **um único** deployment de produção para o commit: `pnpm exec wrangler pages deployment list --project-name=purelife-site` (com `CLOUDFLARE_API_TOKEN` no ambiente) ou a aba Deployments; o Actions é o dono do alias.
+- Resíduo conhecido: a proteção da `main` não vale para administradores (`enforce_admins: false`); um push direto de administrador dispara o deploy sem passar pelos checks de PR (CodeQL e `schema-sync`), mas o job `deploy` ainda roda `verify` e `ci:verify`.
+
 Runbook: [Implantação](https://purelifeministriesbrasil.github.io/documentation/operations/deployment/).
 
 ## 8. Manutenção
