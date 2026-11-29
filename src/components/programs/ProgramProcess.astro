@@ -31,7 +31,7 @@ const steps = [
     {
       steps.map((step) => (
         <div class="relative" data-reveal>
-          <div class="step-number mb-2">{step.num}</div>
+          <div class="step-number mb-2" aria-hidden="true">{step.num}</div>
           <div class="section-divider-left mb-4" />
           <h4 class="font-ruda font-bold text-[#1C2530] text-base mb-2">{step.title}</h4>
           <p class="font-montserrat text-[#575757] text-sm leading-relaxed">{step.desc}</p>

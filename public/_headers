@@ -2,7 +2,12 @@
 # O valor do Content-Security-Policy é gerado no build por scripts/generate-csp.mjs com os hashes SHA-256 dos
 # scripts inline gerados pelo Astro e a origem da API (PUBLIC_API_URL). Não edite em dist/.
 
+# Cada header de segurança deve ter UM valor efetivo por rota. O Pages junta com vírgula headers repetidos em regras
+# que casam com o mesmo caminho; por isso as regras específicas usam '! Nome' antes de redefinir (verify-topology.mjs checa).
+# O Pages adiciona 'Access-Control-Allow-Origin: *' por padrão; nenhum recurso deste site é lido cross-origin, então é removido.
+
 /*
+  ! Access-Control-Allow-Origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -26,8 +31,10 @@
 /triagem/*
   Cache-Control: no-store, no-cache, must-revalidate, proxy-revalidate, private
   Pragma: no-cache
+  ! Referrer-Policy
   Referrer-Policy: no-referrer
 
 /newsletter/*
   Cache-Control: no-store
+  ! Referrer-Policy
   Referrer-Policy: no-referrer
