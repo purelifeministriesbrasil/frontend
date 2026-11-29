@@ -26,3 +26,4 @@ export const turnstileTokenSchema = z.string().check(z.minLength(10), z.maxLengt
 export const idempotencyKeySchema = z.uuidv4("Idempotency-Key deve ser um UUID v4");
 
 export const IDEMPOTENCY_KEY_HEADER = "Idempotency-Key";
+// teste negativo temporario do schema-sync (nao mesclar)
