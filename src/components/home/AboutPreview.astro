@@ -6,7 +6,9 @@ import { siteConfig } from "../../lib/site-config";
 const [lead, ...rest] = siteConfig.aboutParagraphs;
 const leadBody = lead.replace(siteConfig.name, "");
 import { Picture } from "astro:assets";
-import aboutImg from "../../assets/images/about.webp";
+import { pickCampusPhotos } from "../../data/campus-photos";
+
+const [campusPhoto] = pickCampusPhotos(["vista-panoramica"]);
 ---
 
 <section id="sobre" class="py-24 bg-[#F5F2EC]">
@@ -16,8 +18,8 @@ import aboutImg from "../../assets/images/about.webp";
       <div class="relative" data-reveal="from-left">
         <div class="relative z-10 overflow-hidden shadow-lg border border-[#DEDEDE] card-lift">
           <Picture
-            src={aboutImg}
-            alt="Pr. Paulo Gouvêa ministrando com microfone na Conferência Pure Life Ministries"
+            src={campusPhoto.src}
+            alt={campusPhoto.alt}
             formats={["avif", "webp"]}
             fallbackFormat="webp"
             quality="mid"
