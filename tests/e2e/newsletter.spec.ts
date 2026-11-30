@@ -14,7 +14,7 @@ test.describe("Newsletter com JavaScript (#40)", () => {
     await expect(page.getByText(NEUTRAL)).toBeVisible();
     const [call] = newsletterCalls(api.calls);
     expect(call?.method).toBe("POST");
-    expect(call?.body).toMatchObject({ email: "pessoa@example.com", policyVersion: "2026-09-19" });
+    expect(call?.body).toMatchObject({ email: "pessoa@example.com", policyVersion: "2026-11-30" });
     expect(String(call?.body?.turnstileToken)).toMatch(/^e2e-token-1-/);
   });
 

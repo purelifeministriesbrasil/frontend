@@ -38,7 +38,7 @@ describe("Newsletter: Turnstile obrigatório (#40)", () => {
     expect((init as RequestInit).method).toBe("POST");
     expect(sentBody(fetchMock.mock.calls[0]!)).toEqual({
       email: "pessoa@example.com",
-      policyVersion: "2026-09-19",
+      policyVersion: "2026-11-30",
       turnstileToken: "token-valido-1234",
     });
     expect(await screen.findByText(NEUTRAL)).toBeTruthy();

@@ -18,8 +18,8 @@ const sections: PolicySection[] = [
   {
     title: "1. Quem somos e quem decide sobre os seus dados",
     paragraphs: [
-      "O controlador dos dados tratados neste site é [PREENCHER: razão social completa da entidade], inscrita no CNPJ sob o nº [PREENCHER: CNPJ], com sede em [PREENCHER: endereço da sede para fins de notificação].",
-      "Encarregado pelo tratamento de dados pessoais (DPO): [PREENCHER: nome do encarregado], contato: " + email + ".",
+      "O controlador dos dados tratados neste site é a Pure Life Ministries Brasil, associação privada inscrita no CNPJ sob o nº 46.791.468/0001-42, com sede na Quadra QND 28, nº 4, Sala 05, Taguatinga Norte, Brasília – DF, CEP 72120-280.",
+      "Encarregado pelo tratamento de dados pessoais (DPO): Airton Williams Vasconcelos Barboza, contato: " + email + ".",
     ],
   },
   {
@@ -43,14 +43,14 @@ const sections: PolicySection[] = [
   {
     title: "4. Base legal",
     paragraphs: [
-      "[PREENCHER: base legal de cada tratamento (LGPD, art. 7º e, para dados sensíveis, art. 11), definida e validada pelo encarregado e pela assessoria jurídica.] Quando o tratamento depender do seu consentimento, ele é pedido de forma específica nos formulários e você pode retirá-lo a qualquer momento.",
+      "Triagem confidencial: seu consentimento específico e destacado, por envolver dados pessoais sensíveis (LGPD, art. 11, I). Fale conosco: atender a um pedido feito por você (LGPD, art. 7º, V). Newsletter: seu consentimento (LGPD, art. 7º, I), confirmado por e-mail. Segurança e prevenção de abuso (verificação anti-robô, limitação de acessos e trilha de auditoria): legítimo interesse do controlador na segurança dos serviços (LGPD, art. 7º, IX). Quando o tratamento depender do seu consentimento, ele é pedido de forma específica nos formulários e você pode retirá-lo a qualquer momento.",
     ],
   },
   {
     title: "5. Como protegemos os dados",
     paragraphs: [
       "Nome, e-mail, telefone, mensagem e relato são cifrados no banco de dados com AES-256-GCM, com chaves guardadas fora do banco. Para evitar duplicidades e permitir buscas sem expor o e-mail, usamos um código irreversível (HMAC) derivado dele.",
-      "As conexões usam HTTPS, o acesso do banco é restrito e as consultas pastorais exigem justificativa registrada em trilha de auditoria. Nenhuma medida elimina todo risco; em caso de incidente com risco relevante, comunicaremos você e a ANPD nos termos da lei. [PREENCHER: confirmar o procedimento de comunicação de incidentes: quem decide, quem avisa e em quanto tempo.]",
+      "As conexões usam HTTPS, o acesso do banco é restrito e as consultas pastorais exigem justificativa registrada em trilha de auditoria. Nenhuma medida elimina todo risco; em caso de incidente com risco ou dano relevante, o encarregado e o responsável legal da entidade comunicam a ANPD e as pessoas afetadas em até 3 (três) dias úteis, nos termos da regulamentação.",
     ],
   },
   {
@@ -63,7 +63,7 @@ const sections: PolicySection[] = [
       "Neon: banco de dados PostgreSQL (região de São Paulo).",
       "Resend: envio dos e-mails de confirmação da newsletter e dos avisos internos à equipe.",
       "Algumas páginas exibem miniaturas de vídeos carregadas diretamente do servidor do YouTube (img.youtube.com), o que expõe o seu endereço IP a esse serviço quando a página é aberta. As fontes do site são servidas pelo próprio domínio.",
-      "[PREENCHER: confirmar se há transferência internacional de dados e o mecanismo adotado (LGPD, art. 33), em especial para o envio de e-mails.]",
+      "Cloudflare, Neon e Resend são empresas dos Estados Unidos; por isso há transferência internacional de dados, amparada em cláusulas-padrão contratuais aprovadas pela ANPD (LGPD, art. 33, II, b). O banco de dados fica na região de São Paulo.",
     ],
   },
   {
@@ -78,7 +78,7 @@ const sections: PolicySection[] = [
   {
     title: "8. Seus direitos",
     paragraphs: [
-      "Nos termos do art. 18 da LGPD (Lei 13.709/2018), você pode pedir confirmação do tratamento, acesso, correção, anonimização, eliminação, portabilidade, informação sobre compartilhamento e a revogação do consentimento. Escreva para " + email + ". Responderemos em até [PREENCHER: prazo de resposta adotado pelo ministério].",
+      "Nos termos do art. 18 da LGPD (Lei 13.709/2018), você pode pedir confirmação do tratamento, acesso, correção, anonimização, eliminação, portabilidade, informação sobre compartilhamento e a revogação do consentimento. Escreva para " + email + ". Responderemos em até 15 (quinze) dias.",
       "Para sair da newsletter, use o link no final de qualquer e-mail recebido. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).",
     ],
   },
@@ -98,7 +98,7 @@ const sections: PolicySection[] = [
   {
     title: "11. Alterações desta política",
     paragraphs: [
-      "Podemos atualizar esta política. A versão em vigor é identificada pela data registrada junto ao seu consentimento nos formulários. Versão vigente a partir de: [PREENCHER: data de vigência, no formato da versão registrada em siteConfig.privacyPolicyVersion].",
+      "Podemos atualizar esta política. A versão em vigor é identificada pela data registrada junto ao seu consentimento nos formulários. Versão vigente a partir de 30 de novembro de 2026 (2026-11-30).",
     ],
   },
 ];
@@ -116,7 +116,7 @@ const sections: PolicySection[] = [
         as="h1"
         tag="Governança e Proteção de Dados"
         title="Política de Privacidade e Sigilo Pastoral"
-        description="Versão Canônica: 2026-09-19 | Pure Life Ministries Brasil"
+        description="Versão Canônica: 2026-11-30 | Pure Life Ministries Brasil"
         invert={true}
       />
     </Container>
@@ -125,9 +125,8 @@ const sections: PolicySection[] = [
   <section class="py-24 bg-white">
     <Container size="narrow" class="space-y-10 font-montserrat text-[#1C2530] leading-relaxed">
       <!--
-        RASCUNHO. Trechos marcados com PREENCHER entre colchetes dependem de dados do ministério ou de validação jurídica e NÃO podem ir
-        a produção. O CI e o deploy falham enquanto existir algum (scripts/verify-policy-placeholders.mjs).
-        Ao publicar, atualize siteConfig.privacyPolicyVersion (YYYY-MM-DD) para a data de vigência e o texto "Versão Canônica" acima.
+        Ao alterar esta política, atualize siteConfig.privacyPolicyVersion (YYYY-MM-DD), o texto "Versão Canônica" acima e a seção 11.
+        scripts/verify-policy-placeholders.mjs impede que um marcador de campo pendente chegue a produção.
       -->
       {
         sections.map((section) => (
