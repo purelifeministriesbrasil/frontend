@@ -38,6 +38,29 @@ test.describe("Doação manual via PIX (gateway desligado)", () => {
   });
 });
 
+test.describe("Home: conteúdo institucional", () => {
+  test("não exibe a foto do pastor e mostra uma foto do Campus em Quem Somos", async ({ page }) => {
+    await page.goto("/");
+    const about = page.locator("#sobre img").first();
+    await expect(about).toHaveAttribute("alt", /campus/i);
+    await expect(page.locator("#sobre img")).not.toHaveAttribute("alt", /Paulo|pastor|microfone/i);
+    // O fundo decorativo da Conferência também deixou de usar o rosto do pastor.
+    const sources = await page.locator("#conferencia img").evaluateAll((els) => els.map((e) => e.getAttribute("src") ?? ""));
+    expect(sources.join(" ")).not.toMatch(/conference\.|about\./);
+  });
+
+  test("os 4 vídeos do Airton aparecem primeiro na mídia, o 1º em destaque, abrindo no YouTube", async ({ page }) => {
+    await page.goto("/");
+    const ids = ["oQRXKv8y8Hc", "qIAT1OX5tiA", "UkQLuEACe9w", "NwyFfYbBDt0"];
+    const hrefs = await page.locator("#midias a.media-card").evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
+    expect(hrefs.slice(0, 4)).toEqual(ids.map((id) => `https://www.youtube.com/watch?v=${id}`));
+    const first = page.locator("#midias a.media-card").first();
+    await expect(first).toHaveAttribute("target", "_blank");
+    await expect(first).toHaveAttribute("rel", /noopener/);
+    await expect(first).toContainText("Airton Williams");
+  });
+});
+
 test.describe("Home: acessibilidade (#45)", () => {
   test("numerais decorativos 01–06 ficam fora da árvore de acessibilidade", async ({ page }) => {
     await page.goto("/");
