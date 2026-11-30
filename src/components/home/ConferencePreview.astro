@@ -3,13 +3,15 @@ import Container from "../ui/Container.astro";
 import Button from "../ui/Button.astro";
 import ConferenceThemeCard from "../conference/ConferenceThemeCard.astro";
 import { Picture } from "astro:assets";
-import conferenceImg from "../../assets/images/conference.webp";
+import { pickCampusPhotos } from "../../data/campus-photos";
+
+const [backgroundPhoto] = pickCampusPhotos(["biblioteca"]);
 ---
 
 <section id="conferencia" class="py-24 bg-[#1C2530] text-white relative overflow-hidden">
   <div class="absolute inset-0 opacity-20 pointer-events-none" aria-hidden="true">
     <Picture
-      src={conferenceImg}
+      src={backgroundPhoto.src}
       alt=""
       formats={["avif", "webp"]}
       fallbackFormat="webp"
