@@ -24,7 +24,7 @@ export const siteConfig = {
   /** Site key pública do Turnstile (não é segredo; a secret fica só no Worker). */
   turnstileSiteKey: (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "").trim(),
   /** Versão vigente da Política de Privacidade registrada nos consentimentos. */
-  privacyPolicyVersion: "2026-09-19",
+  privacyPolicyVersion: "2026-11-30",
 
   /** Apresentação institucional oficial (Home e página Sobre). */
   aboutParagraphs: [
