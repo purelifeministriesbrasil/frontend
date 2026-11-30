@@ -6,7 +6,7 @@ interface Props {
 const { size = "lg" } = Astro.props;
 ---
 
-<aside class="relative border border-[#C1BDA6]/40 bg-[#1C2530]/85 backdrop-blur-xs" aria-label="Tema da conferência">
+<section class="relative border border-[#C1BDA6]/40 bg-[#1C2530]/85 backdrop-blur-xs" aria-label="Tema da conferência">
   <div class="absolute inset-x-0 top-0 h-1 bg-[#C1BDA6]" aria-hidden="true"></div>
   <div class={`text-center px-6 sm:px-10 ${size === "lg" ? "pt-10 pb-10" : "pt-9 pb-9"}`}>
     <p class="font-montserrat text-[#C1BDA6] text-xs font-bold uppercase tracking-[0.2em] mb-4">Tema</p>
@@ -17,4 +17,4 @@ const { size = "lg" } = Astro.props;
     </blockquote>
     <p class="font-montserrat text-[#C1BDA6] text-xs font-bold uppercase tracking-[0.15em] mt-3">Mateus 6.10</p>
   </div>
-</aside>
+</section>
