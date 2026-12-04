@@ -92,10 +92,27 @@ test.describe("Home: acessibilidade (#45)", () => {
     expect(normal.ratio).toBeGreaterThanOrEqual(4.5);
 
     await pill.hover();
-    await page.waitForTimeout(700); // transição de fundo de 0,4 s
+    // Espera as animações CSS da pílula terminarem (sem pausa fixa).
+    await expect
+      .poll(() => pill.evaluate((el) => el.getAnimations({ subtree: true }).length), { timeout: 5_000 })
+      .toBe(0);
     const hover = await measure();
     expect(hover.opacity).toBe("1");
     expect(hover.ratio).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("vídeos de /sobre/ e /conferencia/ anunciam abertura em nova aba e não duplicam o título na miniatura", async ({
+    page,
+  }) => {
+    for (const path of ["/sobre/", "/conferencia/"]) {
+      await page.goto(path);
+      const cards = page.locator('a[target="_blank"]:has(img[src*="img.youtube.com"])');
+      expect(await cards.count()).toBeGreaterThan(0);
+      for (const card of await cards.all()) {
+        await expect(card).toHaveAccessibleName(/abre em nova aba/);
+        await expect(card.locator("img")).toHaveAttribute("alt", "");
+      }
+    }
   });
 });
 

@@ -134,7 +134,7 @@ const conferenceVideos = [
                 <div class="relative aspect-video overflow-hidden bg-black">
                   <img
                     src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
-                    alt={video.title}
+                    alt=""
                     loading="lazy"
                     decoding="async"
                     class="w-full h-full object-cover group-hover:scale-106 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
@@ -166,8 +166,8 @@ const conferenceVideos = [
                   </div>
 
                   <div class="pt-3 border-t border-[#DEDEDE] flex items-center justify-between text-xs text-[#044A82] font-semibold">
-                    <span>Assistir no YouTube</span>
-                    <span class="inline-block transform group-hover:translate-x-1.5 transition-transform duration-300">↗</span>
+                    <span>Assistir no YouTube<span class="sr-only"> (abre em nova aba)</span></span>
+                    <span class="inline-block transform group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true">↗</span>
                   </div>
                 </div>
               </a>

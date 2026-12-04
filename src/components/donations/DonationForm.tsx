@@ -211,6 +211,7 @@ export default function DonationForm() {
           <button
             type="button"
             onClick={() => setFrequency("one_time")}
+            aria-pressed={frequency === "one_time"}
             className={`flex-1 py-2.5 px-4 text-xs font-bold uppercase tracking-wider font-montserrat rounded-xs transition-all duration-300 cursor-pointer active:scale-95 ${
               frequency === "one_time"
                 ? "bg-[#044A82] text-white shadow-xs"
@@ -222,6 +223,7 @@ export default function DonationForm() {
           <button
             type="button"
             onClick={() => setFrequency("monthly")}
+            aria-pressed={frequency === "monthly"}
             className={`flex-1 py-2.5 px-4 text-xs font-bold uppercase tracking-wider font-montserrat rounded-xs transition-all duration-300 cursor-pointer active:scale-95 ${
               frequency === "monthly"
                 ? "bg-[#044A82] text-white shadow-xs"
@@ -248,6 +250,7 @@ export default function DonationForm() {
                 key={p.cents}
                 type="button"
                 onClick={() => setAmountCents(p.cents)}
+                aria-pressed={isSelected}
                 className={`py-3 px-2 text-xs font-bold font-montserrat rounded-xs border transition-all duration-300 flex flex-col items-center justify-center gap-0.5 cursor-pointer active:scale-95 ${
                   isSelected
                     ? "bg-[#044A82] text-white border-[#044A82] shadow-sm -translate-y-0.5 ring-2 ring-[#044A82]/20"

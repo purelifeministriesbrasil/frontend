@@ -2,6 +2,7 @@
 import Container from "../ui/Container.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import Button from "../ui/Button.astro";
+import { siteConfig } from "../../lib/site-config";
 
 const faqs = [
   {
@@ -18,7 +19,7 @@ const faqs = [
   },
   {
     q: "Como é feita a inscrição no Programa Residencial?",
-    a: "O processo inicia com o preenchimento do formulário de triagem confidencial. Após análise pela equipe pastoral, o candidato é contatado para uma entrevista de avaliação. A admissão ocorre após aprovação mútua. O preenchimento da triagem é gratuito: a taxa de inscrição de R$ 500,00 é paga somente após a entrevista e a aprovação pastoral.",
+    a: `O processo inicia com o preenchimento do formulário de triagem confidencial. Após análise pela equipe pastoral, o candidato é contatado para uma entrevista de avaliação. A admissão ocorre após aprovação mútua. O preenchimento da triagem é gratuito: a taxa de inscrição de ${siteConfig.residentialProgram.registrationFeeFormatted} é paga somente após a entrevista e a aprovação pastoral.`,
   },
   {
     q: "A Pure Life oferece aconselhamento para mulheres?",

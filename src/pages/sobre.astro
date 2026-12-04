@@ -160,7 +160,7 @@ const ministryVideos = [
                 <div class="relative aspect-video overflow-hidden bg-black">
                   <img
                     src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
-                    alt={video.title}
+                    alt=""
                     loading="lazy"
                     decoding="async"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
@@ -192,8 +192,8 @@ const ministryVideos = [
                   </div>
 
                   <div class="pt-3 border-t border-[#DEDEDE] flex items-center justify-between text-xs text-[#044A82] font-semibold">
-                    <span>Assistir no YouTube</span>
-                    <span class="group-hover:translate-x-1 transition-transform">↗</span>
+                    <span>Assistir no YouTube<span class="sr-only"> (abre em nova aba)</span></span>
+                    <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">↗</span>
                   </div>
                 </div>
               </a>
