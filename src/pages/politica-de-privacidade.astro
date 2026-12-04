@@ -62,6 +62,8 @@ const sections: PolicySection[] = [
       "Cloudflare: hospedagem do site, execução da API e verificação anti-robô Turnstile.",
       "Neon: banco de dados PostgreSQL (região de São Paulo).",
       "Resend: envio dos e-mails de confirmação da newsletter e dos avisos internos à equipe.",
+      "SEBI (Sociedade de Estudos Bíblicos Interdisciplinares): titular da chave Pix de doações e plataforma de pagamento das inscrições da viagem aos EUA e do curso de formação. Os dados necessários à cobrança são tratados por ela, com a política própria dessa plataforma.",
+      "Faculdade Coram Deo: certificadora do curso de formação, que recebe os dados necessários à matrícula e à certificação.",
       "Algumas páginas exibem miniaturas de vídeos carregadas diretamente do servidor do YouTube (img.youtube.com), o que expõe o seu endereço IP a esse serviço quando a página é aberta. As fontes do site são servidas pelo próprio domínio.",
       "Cloudflare, Neon e Resend são empresas dos Estados Unidos; por isso há transferência internacional de dados, amparada em cláusulas-padrão contratuais aprovadas pela ANPD (LGPD, art. 33, II, b). O banco de dados fica na região de São Paulo.",
     ],
@@ -98,7 +100,7 @@ const sections: PolicySection[] = [
   {
     title: "11. Alterações desta política",
     paragraphs: [
-      "Podemos atualizar esta política. A versão em vigor é identificada pela data registrada junto ao seu consentimento nos formulários. Versão vigente a partir de 30 de novembro de 2026 (2026-11-30).",
+      "Podemos atualizar esta política. A versão em vigor é identificada pela data registrada junto ao seu consentimento nos formulários. Versão atual: " + siteConfig.privacyPolicyVersion + ", publicada em dezembro de 2026. Versões anteriores: 2026-11-30 (publicação inicial).",
     ],
   },
 ];
@@ -116,7 +118,7 @@ const sections: PolicySection[] = [
         as="h1"
         tag="Governança e Proteção de Dados"
         title="Política de Privacidade e Sigilo Pastoral"
-        description="Versão Canônica: 2026-11-30 | Pure Life Ministries Brasil"
+        description={"Versão Canônica: " + siteConfig.privacyPolicyVersion + " | Pure Life Ministries Brasil"}
         invert={true}
       />
     </Container>

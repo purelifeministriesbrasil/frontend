@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /triagem/
-Disallow: /triagem/*
-Disallow: /doar/obrigado
-Disallow: /404
 
 Sitemap: https://purelifeministriesbrasil.org/sitemap-index.xml

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import { describe, expect, it } from "vitest";
 import NewsletterSignup from "@/components/forms/NewsletterSignup";
+import { siteConfig } from "@/lib/site-config";
 import { installTurnstileStub, jsonResponse, mockFetch, sentBody } from "./helpers";
 
 const NEUTRAL = /você receberá uma confirmação em breve/;
@@ -38,7 +39,7 @@ describe("Newsletter: Turnstile obrigatório (#40)", () => {
     expect((init as RequestInit).method).toBe("POST");
     expect(sentBody(fetchMock.mock.calls[0]!)).toEqual({
       email: "pessoa@example.com",
-      policyVersion: "2026-11-30",
+      policyVersion: siteConfig.privacyPolicyVersion,
       turnstileToken: "token-valido-1234",
     });
     expect(await screen.findByText(NEUTRAL)).toBeTruthy();

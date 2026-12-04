@@ -39,10 +39,13 @@ export default function ManualPixDonation() {
         <h2 className="font-ruda font-bold text-2xl text-[#1C2530]">Doação Direta via Chave PIX</h2>
         <p className="font-montserrat text-[#575757] text-sm mt-2 leading-relaxed">
           Abra o aplicativo do seu banco, escolha <strong>Pix → Pagar com chave</strong> e use a chave CNPJ
-          institucional abaixo. Confira o nome do recebedor antes de confirmar.
+          abaixo. Antes de confirmar, veja se o nome exibido pelo banco é o do titular da chave.
         </p>
       </div>
 
+      <p className="font-montserrat text-[#575757] text-sm mb-4 leading-relaxed">
+        A chave é do CNPJ da SEBI, que recebe em nome da Pure Life Ministries Brasil.
+      </p>
       <dl className="bg-[#F5F2EC] border border-[#DEDEDE] p-5 mb-6 space-y-3">
         <div>
           <dt className="font-montserrat text-[0.7rem] uppercase tracking-widest text-[#575757] font-bold">
@@ -51,7 +54,9 @@ export default function ManualPixDonation() {
           <dd className="font-mono font-bold text-xl text-[#044A82] select-all break-all">{donation.manualPixKey}</dd>
         </div>
         <div>
-          <dt className="font-montserrat text-[0.7rem] uppercase tracking-widest text-[#575757] font-bold">Recebedor</dt>
+          <dt className="font-montserrat text-[0.7rem] uppercase tracking-widest text-[#575757] font-bold">
+            Titular da chave (cadastro do CNPJ)
+          </dt>
           <dd className="font-montserrat text-sm text-[#1C2530]">{donation.accountHolder}</dd>
         </div>
       </dl>
@@ -79,8 +84,7 @@ export default function ManualPixDonation() {
       </p>
 
       <p className="font-montserrat text-xs text-[#575757] leading-relaxed mt-2">
-        O comprovante pode ser enviado pelo WhatsApp {contact.whatsapp.display}. Sua contribuição tem destinação
-        100% ministerial.
+        Para enviar o comprovante, use o WhatsApp {contact.whatsapp.display}.
       </p>
     </div>
   );

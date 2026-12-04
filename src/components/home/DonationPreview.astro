@@ -11,31 +11,22 @@ import Button from "../ui/Button.astro";
         <SectionHeading
           tag="Doações"
           title="Seja parceiro da obra de restauração"
-          description="A Pure Life Ministries Brasil atende dezenas de homens e famílias anualmente, muitos sem condições financeiras de arcar com os custos do programa. Sua doação viabiliza bolsas e atendimentos emergenciais."
+          description="A Pure Life Ministries Brasil acolhe homens e famílias em processo de restauração, e há participantes que não podem arcar com o custo integral do programa. Sua doação ajuda a custear esses atendimentos."
         />
 
         <p class="font-montserrat text-[#575757] text-sm leading-relaxed mb-8">
           Como ministério sem fins lucrativos, dependemos do apoio gracioso de igrejas, famílias e indivíduos comprometidos com a recuperação bíblica. Cada contribuição é direcionada com integridade ao acolhimento e aconselhamento.
         </p>
 
-        <div class="flex flex-col gap-3 mb-8" data-reveal-group>
-          {
-            [
-              { val: "R$ 50", desc: "Cobre materiais de estudo bíblico de um participante por semana" },
-              { val: "R$ 150", desc: "Sustenta uma sessão de aconselhamento pastoral completa" },
-              { val: "R$ 500", desc: "Banca o sustento de um participante sem recursos por um mês" },
-            ].map((d) => (
-              <a
-                href="/doar/"
-                data-reveal
-                class="flex items-center gap-4 p-4 border border-[#DEDEDE] bg-white hover:border-[#044A82] transition-colors card-lift"
-              >
-                <div class="font-ruda font-black text-[#044A82] text-xl w-24 shrink-0">{d.val}</div>
-                <div class="font-montserrat text-[#1C2530] text-xs sm:text-sm font-medium">{d.desc}</div>
-              </a>
-            ))
-          }
-        </div>
+        <a
+          href="/doar/"
+          data-reveal
+          class="flex items-center gap-4 p-4 mb-8 border border-[#DEDEDE] bg-white hover:border-[#044A82] transition-colors card-lift"
+        >
+          <div class="font-montserrat text-[#1C2530] text-xs sm:text-sm font-medium">
+            Veja na página de doações como contribuir com um valor livre por Pix.
+          </div>
+        </a>
       </div>
 
       <div data-reveal="from-right" class="bg-[#1C2530] text-white p-8 sm:p-10 border-t-2 border-[#C1BDA6] shadow-lg">
@@ -52,7 +43,7 @@ import Button from "../ui/Button.astro";
           Ver chave Pix
         </Button>
         <p class="font-montserrat text-[#C1BDA6] text-xs text-center leading-relaxed mt-4">
-          Transações diretas com segurança e prestação de contas integral.
+          Pix direto para a conta do titular da chave, sem intermediários.
         </p>
       </div>
     </div>

@@ -124,15 +124,10 @@ const tripWhatsAppUrl = whatsappUrl(
         {usaTrip.lots.map((lot) => (
           <div
             class={`p-6 border flex flex-col justify-between ${
-              lot.closed ? "border-[#3B4C60] opacity-80" : lot.featured ? "border-[#D99B26] bg-white/5" : "border-[#3B4C60]"
+              lot.closed ? "border-[#3B4C60] opacity-80" : "border-[#3B4C60]"
             }`}
           >
             <div>
-              {lot.featured && (
-                <span class="inline-block font-montserrat text-[0.65rem] font-bold uppercase tracking-widest text-[#1C2530] bg-[#D99B26] px-2 py-1 mb-3">
-                  Melhor valor
-                </span>
-              )}
               <h3 class="font-montserrat text-xs uppercase tracking-widest font-semibold text-[#C1BDA6] mb-2">{lot.name}</h3>
               <p class={`font-ruda font-black text-2xl mb-1 ${lot.closed ? "line-through" : ""}`}>{lot.price}</p>
               <p class="font-montserrat text-xs text-[#DEDEDE]">Em até 10x sem juros</p>

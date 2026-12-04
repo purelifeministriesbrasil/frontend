@@ -68,7 +68,7 @@ export default function Checkbox({
             </span>
           )}
           {description && (
-            <span className="font-montserrat text-[0.7rem] text-[#727272] mt-0.5 leading-snug">
+            <span className="font-montserrat text-[0.7rem] text-[#575757] mt-0.5 leading-snug">
               {description}
             </span>
           )}
