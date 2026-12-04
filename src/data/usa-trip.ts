@@ -55,7 +55,7 @@ export const usaTrip = {
     { name: "Primeiro lote", price: "R$ 9.500,00", note: "Lote encerrado em 31/08/2026.", closed: true },
     { name: "Segundo lote", price: "R$ 11.000,00", note: "Lote encerrado em 31/10/2026.", closed: true },
     { name: "Terceiro lote", price: "R$ 12.500,00", note: "Lote encerrado em 30/11/2026.", closed: true },
-    { name: "Quarto lote", price: "R$ 14.000,00", note: "Sujeito à disponibilidade de vagas.", closed: false },
+    { name: "Quarto lote", price: "R$ 12.000,00", note: "Válido até fevereiro, enquanto durarem as vagas.", closed: false },
   ],
   installments: "Em até 10x sem juros nos principais cartões",
 

@@ -43,6 +43,9 @@ export default function ManualPixDonation() {
         </p>
       </div>
 
+      <p className="font-montserrat text-[#575757] text-sm mb-4 leading-relaxed">
+        A chave é do CNPJ da SEBI, que recebe em nome da Pure Life Ministries Brasil.
+      </p>
       <dl className="bg-[#F5F2EC] border border-[#DEDEDE] p-5 mb-6 space-y-3">
         <div>
           <dt className="font-montserrat text-[0.7rem] uppercase tracking-widest text-[#575757] font-bold">
