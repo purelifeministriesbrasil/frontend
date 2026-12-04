@@ -7,6 +7,7 @@ import SectionHeading from "../../components/ui/SectionHeading.astro";
 import ProgramProcess from "../../components/programs/ProgramProcess.astro";
 import Button from "../../components/ui/Button.astro";
 import { pickCampusPhotos } from "../../data/campus-photos";
+import { siteConfig } from "../../lib/site-config";
 
 const residentialPhotos = pickCampusPhotos(["salao-estudo", "refeitorio", "biblioteca", "varanda-corredor"]);
 import { Picture } from "astro:assets";
@@ -134,7 +135,7 @@ import { Picture } from "astro:assets";
           <div class="card-lift bg-[#F5F2EC] hover:bg-white p-6 border border-[#DEDEDE] hover:border-[#044A82] flex flex-col justify-between transition-all duration-500 hover:shadow-md cursor-default group" data-reveal>
             <div>
               <span class="font-montserrat text-xs uppercase font-bold text-[#626262] group-hover:text-[#044A82] block mb-1 transition-colors">Taxa de Inscrição</span>
-              <div class="font-ruda font-black text-3xl text-[#044A82] mb-2">R$ 500,00</div>
+              <div class="font-ruda font-black text-3xl text-[#044A82] mb-2">{siteConfig.residentialProgram.registrationFeeFormatted}</div>
               <p class="font-montserrat text-xs text-[#575757] leading-relaxed">
                 Taxa única de admissão, paga somente após a entrevista e a aprovação pastoral. O envio da triagem online é gratuito e não gera cobrança.
               </p>
@@ -148,7 +149,7 @@ import { Picture } from "astro:assets";
           <div class="card-lift bg-[#F5F2EC] hover:bg-white p-6 border border-[#DEDEDE] hover:border-[#044A82] flex flex-col justify-between transition-all duration-500 hover:shadow-md cursor-default group" data-reveal>
             <div>
               <span class="font-montserrat text-xs uppercase font-bold text-[#626262] group-hover:text-[#044A82] block mb-1 transition-colors">Mensalidade</span>
-              <div class="font-ruda font-black text-3xl text-[#044A82] mb-2">R$ 1.200,00</div>
+              <div class="font-ruda font-black text-3xl text-[#044A82] mb-2">{siteConfig.residentialProgram.monthlyFeeFormatted}</div>
               <p class="font-montserrat text-xs text-[#575757] leading-relaxed">
                 Inclui hospedagem no campus, alimentação completa (café, almoço e jantar), livros didáticos e sessões pastorais.
               </p>

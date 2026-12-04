@@ -6,6 +6,7 @@ import Container from "../components/ui/Container.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
 import Button from "../components/ui/Button.astro";
 import { campusPhotos } from "../data/campus-photos";
+import { siteConfig } from "../lib/site-config";
 
 const heroPhoto = campusPhotos[0];
 import { Picture } from "astro:assets";
@@ -91,12 +92,12 @@ import { Picture } from "astro:assets";
             <div class="flex flex-wrap gap-6 text-sm font-montserrat">
               <div>
                 <span class="text-xs text-[#575757] uppercase font-bold block">Taxa de Inscrição</span>
-                <strong class="font-ruda text-xl text-[#044A82]">R$ 500,00</strong>
+                <strong class="font-ruda text-xl text-[#044A82]">{siteConfig.residentialProgram.registrationFeeFormatted}</strong>
                 <span class="text-xs text-[#575757] block">somente após a aprovação</span>
               </div>
               <div>
                 <span class="text-xs text-[#575757] uppercase font-bold block">Mensalidade</span>
-                <strong class="font-ruda text-xl text-[#044A82]">R$ 1.200,00</strong>
+                <strong class="font-ruda text-xl text-[#044A82]">{siteConfig.residentialProgram.monthlyFeeFormatted}</strong>
               </div>
               <div>
                 <span class="text-xs text-[#575757] uppercase font-bold block">Duração</span>
