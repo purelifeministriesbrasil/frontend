@@ -21,6 +21,15 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  // Só habilita o envio depois da hidratação: antes disso o formulário não tem JavaScript e não pode enviar dados.
+  const [ready, setReady] = useState(false);
+  const successRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => setReady(true), []);
+  // Foco no resultado para leitores de tela e teclado (o formulário some ao enviar).
+  useEffect(() => {
+    if (submitted) successRef.current?.focus();
+  }, [submitted]);
 
   // `?assunto=` pré-seleciona o assunto (lista fechada; valor ausente ou desconhecido mantém o padrão).
   useEffect(() => {
@@ -32,6 +41,8 @@ export default function ContactForm() {
     const { name, value, type } = e.currentTarget;
     const val = type === "checkbox" ? (e.currentTarget as HTMLInputElement).checked : value;
     setFormData((prev) => ({ ...prev, [name]: val }));
+    // Dados alterados: a próxima tentativa é uma mensagem nova (chave nova). Retentativas sem edição reusam a chave.
+    idempotencyKey.current = newIdempotencyKey();
     if (errors[name]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -80,7 +91,7 @@ export default function ContactForm() {
         <div className="w-14 h-14 bg-[#1D6F42] text-white rounded-full flex items-center justify-center mx-auto mb-4">
           <Check className="w-7 h-7 text-white stroke-[2.5]" />
         </div>
-        <h3 className="font-ruda font-bold text-2xl text-[#1C2530] mb-3">Mensagem Enviada</h3>
+        <h3 ref={successRef} tabIndex={-1} className="font-ruda font-bold text-2xl text-[#1C2530] mb-3 focus:outline-none">Mensagem Enviada</h3>
         <p className="font-montserrat text-[#575757] text-sm leading-relaxed mb-6">
           Agradecemos pelo seu contato. Nossa equipe institucional responderá em breve através do e-mail informado.
         </p>
@@ -99,7 +110,12 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border border-[#DEDEDE] p-8 sm:p-10 flex flex-col gap-5 shadow-xs">
+    <form method="post" onSubmit={handleSubmit} className="bg-white border border-[#DEDEDE] p-8 sm:p-10 flex flex-col gap-5 shadow-xs">
+      <noscript>
+        <p className="font-montserrat text-sm text-[#575757]">
+          Para enviar sua mensagem, ative o JavaScript ou escreva para {siteConfig.contact.email} ou pelo WhatsApp {siteConfig.contact.whatsapp.display}.
+        </p>
+      </noscript>
       <div>
         <h3 className="font-ruda font-bold text-[#1C2530] text-xl mb-1">Envie uma Mensagem</h3>
         <p className="font-montserrat text-[#575757] text-xs">
@@ -278,7 +294,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={!ready || isSubmitting}
         className="btn-primary w-full text-center py-3.5 text-xs font-bold tracking-wider mt-2 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
       >
         {isSubmitting ? (

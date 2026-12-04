@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { siteConfig } from "@/lib/site-config";
 
 interface TurnstileApi {
@@ -62,6 +62,8 @@ const Turnstile = forwardRef<TurnstileHandle, Props>(function Turnstile({ action
   const widgetIdRef = useRef<string | null>(null);
   const onTokenRef = useRef(onToken);
   onTokenRef.current = onToken;
+  // Falha de carregamento ou do widget (bloqueador, rede, erro da Cloudflare): mostra aviso em vez de silêncio.
+  const [failed, setFailed] = useState(false);
 
   useImperativeHandle(ref, () => ({
     reset() {
@@ -84,10 +86,16 @@ const Turnstile = forwardRef<TurnstileHandle, Props>(function Turnstile({ action
           language: "pt-br",
           callback: (token) => onTokenRef.current(token),
           "expired-callback": () => onTokenRef.current(null),
-          "error-callback": () => onTokenRef.current(null),
+          "error-callback": () => {
+            setFailed(true);
+            onTokenRef.current(null);
+          },
         });
       })
-      .catch(() => onTokenRef.current(null));
+      .catch(() => {
+        setFailed(true);
+        onTokenRef.current(null);
+      });
 
     return () => {
       cancelled = true;
@@ -100,6 +108,14 @@ const Turnstile = forwardRef<TurnstileHandle, Props>(function Turnstile({ action
     return (
       <p role="alert" className="field-error">
         Verificação de segurança indisponível. Entre em contato pelo e-mail {siteConfig.contact.email}.
+      </p>
+    );
+  }
+
+  if (failed) {
+    return (
+      <p role="alert" className="field-error">
+        Não foi possível carregar a verificação de segurança. Recarregue a página ou escreva para {siteConfig.contact.email}.
       </p>
     );
   }

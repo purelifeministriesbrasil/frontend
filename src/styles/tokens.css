@@ -13,7 +13,7 @@
   --color-text-on-dark-muted: #dedede;
 
   --color-border: color-mix(in srgb, var(--color-text) 22%, transparent);
-  --color-focus: #d99b26;
+  --color-focus: #044a82; /* azul-marinho: contraste >= 3:1 em fundos claros; o halo branco garante o contraste em fundos escuros */
   --color-danger: #b42318;
   --color-success: #1d6f42;
 

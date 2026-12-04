@@ -139,6 +139,10 @@ export default function NewsletterSignup() {
           <Turnstile ref={turnstileRef} action="newsletter" onToken={setTurnstileToken} />
         </div>
       </form>
+      <p className="font-montserrat text-xs text-[#DEDEDE] text-center leading-relaxed">
+        Ao se inscrever, você concorda com a{" "}
+        <a href="/politica-de-privacidade/" className="underline hover:text-white">Política de Privacidade</a>.
+      </p>
     </div>
   );
 }
