@@ -126,3 +126,74 @@ test.describe("dist/_headers: CSP e headers efetivos (#50)", () => {
     }
   });
 });
+
+test.describe("Rotas técnicas e SEO", () => {
+  test("robots.txt libera as páginas públicas e aponta para o sitemap", async ({ request }) => {
+    const res = await request.get("/robots.txt");
+    expect(res.status()).toBe(200);
+    const body = await res.text();
+    expect(body).toContain("Sitemap: https://purelifeministriesbrasil.org/sitemap-index.xml");
+    expect(body).not.toMatch(/Disallow: \/triagem/);
+    expect(body).not.toMatch(/Disallow: \/doar\/obrigado/);
+  });
+
+  test("páginas transacionais são noindex e fora do sitemap", async ({ page, request }) => {
+    for (const path of ["/triagem/", "/newsletter/confirmar/"]) {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    }
+    const sitemap = await (await request.get("/sitemap-index.xml")).text();
+    expect(sitemap).not.toMatch(/\/triagem|\/newsletter/);
+  });
+
+  test("a política mostra a versão vigente e o CNPJ da entidade", async ({ page }) => {
+    await page.goto("/politica-de-privacidade/");
+    const text = await page.locator("main").innerText();
+    expect(text).toContain("2026-12-04");
+    expect(text).toContain("46.791.468/0001-42");
+    expect(text).not.toMatch(/PREENCHER|TODO|XXX/);
+  });
+});
+
+test.describe("Página de confirmação da newsletter (#41/#40)", () => {
+  test("confirma com o token do fragmento e não o deixa na URL", async ({ page, api }) => {
+    await page.goto("/newsletter/confirmar/#token=" + "a".repeat(43));
+    await expect(page.locator("#newsletter-confirm-status")).toContainText("Inscrição confirmada");
+    expect(page.url()).not.toContain("token=");
+    expect(api.calls.filter((c) => c.path === "/api/forms/newsletter/confirm")).toHaveLength(1);
+  });
+
+  test("link expirado (410) informa e não oferece nova tentativa", async ({ page, api }) => {
+    api.respond("/api/forms/newsletter/confirm", 410, { error: "token_expired" });
+    await page.goto("/newsletter/confirmar/#token=" + "b".repeat(43));
+    await expect(page.locator("#newsletter-confirm-status")).toContainText("expirou ou já foi utilizado");
+    await expect(page.locator("#newsletter-confirm-retry")).toBeHidden();
+  });
+
+  test("falha transitória (429) oferece nova tentativa com o mesmo link", async ({ page, api }) => {
+    api.respond("/api/forms/newsletter/confirm", 429, { error: "rate_limited" });
+    await page.goto("/newsletter/confirmar/#token=" + "c".repeat(43));
+    await expect(page.locator("#newsletter-confirm-status")).toContainText("Muitas tentativas");
+    await expect(page.locator("#newsletter-confirm-retry")).toBeVisible();
+    api.respond("/api/forms/newsletter/confirm", 200, { ok: true });
+    await page.locator("#newsletter-confirm-retry").click();
+    await expect(page.locator("#newsletter-confirm-status")).toContainText("Inscrição confirmada");
+    expect(api.calls.filter((c) => c.path === "/api/forms/newsletter/confirm")).toHaveLength(2);
+  });
+});
+
+test.describe("Home: cartões de destaque e responsividade", () => {
+  test("cartão de doação leva a /doar/ com a chave Pix", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('a[href="/doar/"]').first()).toBeVisible();
+  });
+
+  test("não há rolagem horizontal em 390 px", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "pt-BR" });
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4321/");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    await context.close();
+  });
+});

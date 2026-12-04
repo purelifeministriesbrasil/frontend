@@ -25,6 +25,8 @@ updates:
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 5
     labels: [dependencies]
+    cooldown:
+      default-days: 7
     ignore:
       # Os tipos do Node acompanham o runtime (Node 22, .nvmrc); major só junto com a troca de Node.
       - dependency-name: "@types/node"

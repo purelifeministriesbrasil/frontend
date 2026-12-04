@@ -13,13 +13,22 @@ async function openTriage(page: Page) {
   await page.locator("#triage-email").fill("pessoa@example.com");
 }
 
+
+/** Marca o consentimento; repete o clique até o estado mudar (o componente só responde após a hidratação). */
+async function consent(page: Page) {
+  await expect(async () => {
+    await page.getByRole("checkbox").click({ force: true });
+    await expect(page.getByRole("checkbox")).toBeChecked({ timeout: 1000 });
+  }).toPass({ timeout: 15000 });
+}
+
 const submit = (page: Page) => page.locator("form").getByRole("button", { name: /Enviar|Solicitar|Concluir/i }).last();
 
 test.describe("Triagem: canal × telefone (#44)", () => {
   test("WhatsApp (padrão) sem telefone é recusado com explicação e nada é enviado", async ({ page, api }) => {
     await openTriage(page);
     await api.waitForToken(1);
-    await page.getByRole("checkbox").check({ force: true });
+    await consent(page);
     await submit(page).click();
 
     await expect(page.locator("#triage-error-phone")).toContainText("Informe um telefone");
@@ -32,7 +41,7 @@ test.describe("Triagem: canal × telefone (#44)", () => {
     await api.waitForToken(1);
     await page.locator("#triage-channel").selectOption("email");
     await expect(page.getByText("Telefone / WhatsApp (opcional)")).toBeVisible();
-    await page.getByRole("checkbox").check({ force: true });
+    await consent(page);
     await submit(page).click();
 
     await expect(page.getByText("PLM-E2E-0001")).toBeVisible();
@@ -46,7 +55,7 @@ test.describe("Triagem: canal × telefone (#44)", () => {
     await openTriage(page);
     await api.waitForToken(1);
     await page.locator("#triage-phone").fill("(61) 99999-8888");
-    await page.getByRole("checkbox").check({ force: true });
+    await consent(page);
     await submit(page).click();
 
     await expect(page.getByText("PLM-E2E-0001")).toBeVisible();

@@ -17,7 +17,7 @@ Inclua a página afetada, os passos para reproduzir e o impacto. Responderemos o
 
 1. **Content Security Policy**
    - Scripts só de `'self'`, do Turnstile e scripts inline autorizados por *hash* no build.
-   - É proibido inserir HTML não confiável (`set:html`, `dangerouslySetInnerHTML`).
+   - É proibido inserir HTML não confiável (`set:html`, `dangerouslySetInnerHTML`). Exceções controladas e revisadas: o JSON-LD de `BaseLayout.astro` (dados do próprio site) e o SVG do QR Code gerado localmente em `DonationForm.tsx`.
 2. **Nenhum segredo no navegador**
    - Toda variável com prefixo `PUBLIC_` vai para o código publicado. Chaves de banco, de criptografia, de
      webhook, da Resend ou a chave **secreta** do Turnstile pertencem só à API.

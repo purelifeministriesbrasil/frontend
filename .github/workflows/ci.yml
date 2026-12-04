@@ -11,8 +11,12 @@ permissions:
 
 jobs:
   verify:
+    concurrency:
+      group: verify-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     name: Typecheck, Static Build, CSP and Topology
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       # Valores públicos de build; o job deploy usa a chave real do Turnstile.
       PUBLIC_SITE_ORIGIN: https://purelifeministriesbrasil.org
@@ -78,6 +82,7 @@ jobs:
     needs: verify
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: production
     concurrency:
       group: pages-production
@@ -127,3 +132,23 @@ jobs:
           pnpm exec wrangler pages deploy dist
           --project-name=purelife-site --branch=main
           --commit-hash=${{ github.sha }} --commit-dirty=true
+
+      # Verificação pós-publicação: o edge precisa servir os headers de segurança e nenhum CORS aberto.
+      # Tenta por ~2 min, porque a propagação do Pages leva alguns segundos. HTML tem max-age=0, então reflete o deploy.
+      - name: Verificar headers do site publicado
+        run: |
+          check() {
+            headers="$(curl -sS -D - -o /dev/null --max-time 20 https://purelifeministriesbrasil.org/ | tr -d '\r')"
+            [ "$(printf '%s\n' "$headers" | grep -ci '^referrer-policy:')" = "1" ] || return 1
+            printf '%s\n' "$headers" | grep -qi '^strict-transport-security:' || return 1
+            printf '%s\n' "$headers" | grep -qi '^x-frame-options: DENY' || return 1
+            printf '%s\n' "$headers" | grep -qi '^access-control-allow-origin:' && return 1
+            printf '%s\n' "$headers" | grep -i '^content-security-policy:' | grep -q "unsafe-" && return 1
+            return 0
+          }
+          for i in 1 2 3 4 5 6 7 8; do
+            if check; then echo "headers OK"; exit 0; fi
+            sleep 15
+          done
+          echo "Headers de segurança divergentes no site publicado (ver referrer-policy, ACAO e CSP)."
+          exit 1
