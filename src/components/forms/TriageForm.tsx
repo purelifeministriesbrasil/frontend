@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, Info } from "lucide-preact";
 import { triageSubmissionSchema, type TriageSubmission } from "@/schemas";
 import { compact, fieldErrors, newIdempotencyKey, postJson } from "@/lib/api";
@@ -25,6 +25,12 @@ export default function TriageForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedCode, setSubmittedCode] = useState<string | null>(null);
+  const successRef = useRef<HTMLHeadingElement>(null);
+
+  // Foco no resultado para leitores de tela e teclado (o formulário some ao enviar).
+  useEffect(() => {
+    if (submittedCode) successRef.current?.focus();
+  }, [submittedCode]);
 
   // Step 0: Gate de Maioridade (§7.3)
   if (isAdult === false) {
@@ -100,7 +106,7 @@ export default function TriageForm() {
         <div className="w-16 h-16 bg-[#1D6F42] text-white rounded-full flex items-center justify-center mx-auto mb-4">
           <Check className="w-8 h-8 text-white stroke-[2.5]" />
         </div>
-        <h2 className="font-ruda font-bold text-2xl sm:text-3xl text-[#1C2530] mb-3">
+        <h2 ref={successRef} tabIndex={-1} className="font-ruda font-bold text-2xl sm:text-3xl text-[#1C2530] mb-3 focus:outline-none">
           Solicitação Registrada com Sigilo
         </h2>
         <p className="font-montserrat text-[#575757] text-sm sm:text-base leading-relaxed mb-6">
@@ -126,6 +132,8 @@ export default function TriageForm() {
     const { name, value, type } = e.currentTarget;
     const val = type === "checkbox" ? (e.currentTarget as HTMLInputElement).checked : value;
     setFormData((prev) => ({ ...prev, [name]: val }));
+    // Dados alterados: a próxima tentativa é uma mensagem nova (chave nova). Retentativas sem edição reusam a chave.
+    idempotencyKey.current = newIdempotencyKey();
     // Trocar o canal pode resolver (ou criar) a exigência de telefone: o erro antigo deixa de valer.
     const stale = name === "contactChannel" ? [name, "phone"] : [name];
     if (stale.some((key) => errors[key])) {

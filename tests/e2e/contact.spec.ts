@@ -23,6 +23,7 @@ test.describe("Contato: ?assunto= (#43)", () => {
   }
 
   test("todo link interno com ?assunto= (páginas e redirects) seleciona uma opção específica", async ({ page }) => {
+    test.setTimeout(120_000); // percorre todos os links; sob carga paralela pode passar do limite padrão de 30 s
     const hrefs = new Set<string>();
     for (const path of ["/", "/conferencia/", "/editora/", "/campus/", "/sobre/", "/programas/"]) {
       await page.goto(path);

@@ -4,6 +4,7 @@ export const prerender = true;
 import ContentLayout from "../../layouts/ContentLayout.astro";
 import Container from "../../components/ui/Container.astro";
 import TriageForm from "../../components/forms/TriageForm";
+import { siteConfig } from "../../lib/site-config";
 ---
 
 <ContentLayout
@@ -16,6 +17,11 @@ import TriageForm from "../../components/forms/TriageForm";
   <section class="py-16 sm:py-24 bg-[#F5F2EC]">
     <Container size="default">
       <h1 class="sr-only">Triagem confidencial</h1>
+      <noscript>
+        <p class="font-montserrat text-[#1C2530] text-sm sm:text-base leading-relaxed mb-6 bg-white border border-[#DEDEDE] p-6">
+          O formulário confidencial precisa de JavaScript. Enquanto isso, fale conosco pelo WhatsApp {siteConfig.contact.whatsapp.display} ou pelo e-mail {siteConfig.contact.email}.
+        </p>
+      </noscript>
       <TriageForm client:load />
     </Container>
   </section>

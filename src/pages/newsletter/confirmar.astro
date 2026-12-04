@@ -5,6 +5,7 @@ import ContentLayout from "../../layouts/ContentLayout.astro";
 import Container from "../../components/ui/Container.astro";
 import Button from "../../components/ui/Button.astro";
 import { apiUrl } from "../../lib/api";
+import { siteConfig } from "../../lib/site-config";
 
 // Endpoint resolvido no build a partir de PUBLIC_API_URL (vazio = mesma origem).
 const confirmEndpoint = apiUrl("/api/forms/newsletter/confirm");
@@ -30,9 +31,17 @@ const confirmEndpoint = apiUrl("/api/forms/newsletter/confirm");
         >
           Confirmando sua inscrição…
         </p>
+        <button
+          id="newsletter-confirm-retry"
+          type="button"
+          hidden
+          class="btn-primary text-xs px-6 py-3 mb-6"
+        >
+          Tentar novamente
+        </button>
         <noscript>
           <p class="font-montserrat text-[#575757] text-sm mb-8">
-            Ative o JavaScript para concluir a confirmação ou escreva para purelifeministriesbrasil1986@gmail.com.
+            Ative o JavaScript para concluir a confirmação ou escreva para {siteConfig.contact.email}.
           </p>
         </noscript>
         <Button href="/" variant="primary">Voltar à página inicial</Button>
@@ -43,8 +52,10 @@ const confirmEndpoint = apiUrl("/api/forms/newsletter/confirm");
 
 <script>
   // O token chega no fragmento (#token=...): não é enviado a servidores, logs nem Referer.
+  // Fica só em memória, para permitir nova tentativa sem pedir um novo link.
   // A confirmação exige este POST explícito, então leitores de link de antivírus (GET) não confirmam.
   const status = document.getElementById("newsletter-confirm-status");
+  const retry = document.getElementById("newsletter-confirm-retry");
   const token = new URLSearchParams(window.location.hash.slice(1)).get("token");
   history.replaceState(null, "", window.location.pathname);
 
@@ -52,9 +63,16 @@ const confirmEndpoint = apiUrl("/api/forms/newsletter/confirm");
     if (status) status.textContent = message;
   };
 
-  if (!status || !token) {
-    show("Link de confirmação inválido. Solicite a inscrição novamente.");
-  } else {
+  // Só erros transitórios (rede, 5xx, 429) permitem nova tentativa com o mesmo link.
+  const showRetry = (message: string) => {
+    show(message);
+    retry?.removeAttribute("hidden");
+  };
+
+  const confirm = () => {
+    if (!status) return;
+    retry?.setAttribute("hidden", "");
+    show("Confirmando sua inscrição…");
     fetch(status.dataset.endpoint ?? "/api/forms/newsletter/confirm", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -63,10 +81,18 @@ const confirmEndpoint = apiUrl("/api/forms/newsletter/confirm");
     })
       .then(async (res) => {
         if (res.ok) return show("Inscrição confirmada! Você passará a receber nossos conteúdos.");
-        if (res.status === 410) return show("Este link expirou ou já foi utilizado. Faça a inscrição novamente.");
-        if (res.status === 400) return show("Link de confirmação inválido. Solicite a inscrição novamente.");
-        show("Não foi possível confirmar agora. Tente novamente em instantes.");
+        if (res.status === 410) return show("Este link expirou ou já foi utilizado. Faça a inscrição novamente no site.");
+        if (res.status === 400) return show("Link de confirmação inválido. Faça a inscrição novamente no site.");
+        if (res.status === 429) return showRetry("Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo.");
+        showRetry("Não foi possível confirmar agora. Tente novamente em instantes.");
       })
-      .catch(() => show("Erro de conexão. Verifique sua rede e recarregue a página."));
+      .catch(() => showRetry("Erro de conexão. Verifique sua rede e tente novamente."));
+  };
+
+  if (!status || !token) {
+    show("Link de confirmação inválido. Faça a inscrição novamente no site.");
+  } else {
+    retry?.addEventListener("click", confirm);
+    confirm();
   }
 </script>

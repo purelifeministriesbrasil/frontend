@@ -4,7 +4,11 @@ import { expect, reveal, test } from "./fixtures";
 async function openTriage(page: Page) {
   await page.goto("/triagem/");
   await reveal(page, "main");
-  await page.getByRole("button", { name: /Sim, tenho 18 anos/ }).click();
+  // O clique só tem efeito depois da hidratação da ilha: repete até o formulário aparecer.
+  await expect(async () => {
+    await page.getByRole("button", { name: /Sim, tenho 18 anos/ }).click();
+    await expect(page.locator("#triage-fullname")).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 30000 });
   await page.locator("#triage-fullname").fill("Pessoa de Teste");
   await page.locator("#triage-email").fill("pessoa@example.com");
 }

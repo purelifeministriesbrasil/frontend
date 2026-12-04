@@ -249,6 +249,7 @@ section[id] {
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 4px;
+  box-shadow: 0 0 0 4px #ffffff; /* halo: o anel fica visível também sobre fundos escuros */
 }
 
 /* Reduced motion preference */
@@ -1013,5 +1014,14 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .timeline-track {
     scroll-behavior: auto;
+  }
+}
+
+/* Sem JavaScript o scroll-reveal nunca roda: o conteúdo precisa aparecer de imediato. */
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    scale: none;
   }
 }
