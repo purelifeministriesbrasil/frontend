@@ -28,7 +28,7 @@ Este repositório cuida da experiência visual, da acessibilidade e do desempenh
 ## 2. Validação local
 
 ```bash
-pnpm ci:verify   # typecheck + build + topologia + ausência de estilos inline
+pnpm ci:verify   # typecheck + build + topologia + estilos inline + segredos em dist + Actions por SHA + gate da política
 pnpm test         # unidade/componentes + E2E (precisa do build acima; 1ª vez: pnpm exec playwright install chromium)
 ```
 

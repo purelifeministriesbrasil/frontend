@@ -82,7 +82,7 @@ const GLOBAL_REFERRER_POLICY = "strict-origin-when-cross-origin";
 const NO_REFERRER_ROUTES = ["/triagem/", "/triagem/recebido/", "/newsletter/confirmar/", "/newsletter/cancelar/"];
 const PROBE_ROUTES = [
   "/", "/contato/", "/doar/", "/politica-de-privacidade/", "/404.html",
-  "/_astro/app.js", "/fonts/ruda-latin-var.woff2", "/images/logo.webp", "/email/logo.png",
+  "/_astro/app.js", "/fonts/ruda-latin-var.woff2", "/email/logo-plm-branca.png",
   ...NO_REFERRER_ROUTES,
 ];
 const headerErrors = [];
