@@ -24,7 +24,7 @@ export const siteConfig = {
   /** Site key pública do Turnstile (não é segredo; a secret fica só no Worker). */
   turnstileSiteKey: (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "").trim(),
   /** Versão vigente da Política de Privacidade registrada nos consentimentos. */
-  privacyPolicyVersion: "2026-11-30",
+  privacyPolicyVersion: "2026-12-04",
 
   /** Apresentação institucional oficial (Home e página Sobre). */
   aboutParagraphs: [
@@ -112,7 +112,8 @@ export const siteConfig = {
     pixGatewayEnabled: (import.meta.env.PUBLIC_ENABLE_PIX_GATEWAY ?? "").trim().toLowerCase() === "true",
     manualPixKey: "97.548.932/0001-05",
     manualPixType: "CNPJ",
-    accountHolder: "Pure Life Ministries Brasil",
+    /** Nome do titular do CNPJ da chave, como consta no cadastro público (o banco exibe este nome). */
+    accountHolder: "Sociedade de Estudos Bíblicos Interdisciplinares (SEBI)",
   },
 };
 

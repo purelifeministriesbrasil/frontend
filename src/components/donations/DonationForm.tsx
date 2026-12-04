@@ -194,7 +194,7 @@ export default function DonationForm() {
           Doação via Pix Oficial
         </h2>
         <p className="font-montserrat text-[#575757] text-xs mt-1">
-          Contribuição instantânea sem taxas bancárias abusivas e com destinação 100% ministerial.
+          Contribuição instantânea por Pix.
         </p>
       </div>
 
@@ -237,7 +237,7 @@ export default function DonationForm() {
       <div className="mb-6">
         <div className="flex items-center justify-between mb-2">
           <span className="form-label mb-0">Selecione o Valor</span>
-          <span className="text-[0.7rem] text-[#727272] font-montserrat">Em Reais (BRL)</span>
+          <span className="text-[0.7rem] text-[#575757] font-montserrat">Em Reais (BRL)</span>
         </div>
 
         <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mb-4">
@@ -270,7 +270,7 @@ export default function DonationForm() {
             Ou digite outro valor personalizado (Mínimo R$ 5,00)
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-sm font-bold font-montserrat text-[#727272]">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-sm font-bold font-montserrat text-[#575757]">
               R$
             </div>
             <input

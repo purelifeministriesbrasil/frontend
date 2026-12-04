@@ -29,7 +29,7 @@ Site institucional estático do Pure Life Ministries Brasil (Astro SSG + ilhas P
 | Estilos | Tailwind CSS v4 (`@tailwindcss/vite`); folhas nunca inline (`inlineStylesheets: 'never'`) |
 | Hospedagem | Cloudflare Pages, projeto `purelife-site` |
 | Endereço provisório | https://purelife-site.pages.dev |
-| Endereço oficial | https://purelifeministriesbrasil.org (após a troca de domínio) |
+| Endereço oficial | https://purelifeministriesbrasil.org (ativo desde 30/11/2026) |
 | API | Cloudflare Worker do repositório [backend](https://github.com/purelifeministriesbrasil/backend); o navegador nunca acessa o banco |
 | Sitemap | `@astrojs/sitemap`, excluindo `/triagem`, `/doar/obrigado`, `/newsletter` e `/404` |
 
