@@ -166,7 +166,7 @@ test.describe("Rotas técnicas e SEO", () => {
   test("a política mostra a versão vigente e o CNPJ da entidade", async ({ page }) => {
     await page.goto("/politica-de-privacidade/");
     const text = await page.locator("main").innerText();
-    expect(text).toContain("2026-12-04");
+    expect(text).toContain("2026-12-11");
     expect(text).toContain("46.791.468/0001-42");
     expect(text).not.toMatch(/PREENCHER|TODO|XXX/);
   });
